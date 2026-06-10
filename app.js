@@ -17,7 +17,7 @@ let io;
 
 app.use(helmet());
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:3001', 'https://internal-project-management-system-fe.onrender.com'],
+  origin: ['http://localhost:3000', 'http://localhost:3001', 'https://internal-project-management-system-fe.onrender.com', 'https://internal-project-management-system-weld.vercel.app'],
   credentials: true,
 }));
 app.use(express.json());
