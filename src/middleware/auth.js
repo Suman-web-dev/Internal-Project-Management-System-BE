@@ -9,6 +9,7 @@ const protect = async (req, res, next) => {
   }
 
   if (!token) {
+    console.log('No token in request headers');
     return res.status(401).json({
       success: false,
       message: 'Not authorized to access this route',
@@ -17,9 +18,19 @@ const protect = async (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    console.log('Token verified, user ID:', decoded.id);
     req.user = await User.findById(decoded.id);
+    if (!req.user) {
+      console.log('User not found for ID:', decoded.id);
+      return res.status(401).json({
+        success: false,
+        message: 'Not authorized to access this route',
+      });
+    }
+    console.log('User authenticated:', req.user.email, 'Role:', req.user.role);
     next();
   } catch (error) {
+    console.log('Token verification failed:', error.message);
     return res.status(401).json({
       success: false,
       message: 'Not authorized to access this route',
