@@ -49,7 +49,6 @@ const taskSchema = new mongoose.Schema({
 
 taskSchema.pre('save', function (next) {
   this.updatedAt = Date.now();
-  // Convert empty strings to null for ObjectId fields
   if (this.assignedTo && this.assignedTo.length === 0) {
     this.assignedTo = [];
   }

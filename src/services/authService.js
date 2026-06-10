@@ -2,14 +2,14 @@ import User from '../models/User.js';
 import jwt from 'jsonwebtoken';
 import emailService from './emailService.js';
 
-// Generate JWT token for authentication
+// Generate JWT token
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRE,
   });
 };
 
-// Register new user with optional welcome email
+// Register user
 const registerUser = async (name, email, password, role = 'member', sendEmail = false) => {
   try {
     const user = await User.create({
@@ -36,7 +36,6 @@ const registerUser = async (name, email, password, role = 'member', sendEmail = 
     };
   } catch (error) {
     if (error.code === 11000) {
-      // Duplicate key error
       const field = Object.keys(error.keyPattern)[0];
       throw new Error(`A user with this ${field} already exists`);
     }
@@ -44,7 +43,7 @@ const registerUser = async (name, email, password, role = 'member', sendEmail = 
   }
 };
 
-// Authenticate user and return JWT token
+// Login user
 const loginUser = async (email, password) => {
   const user = await User.findOne({ email }).select('+password');
 
@@ -65,7 +64,7 @@ const loginUser = async (email, password) => {
   };
 };
 
-// Get user by ID for authorization checks
+// Get user by ID
 const getUserById = async (id) => {
   const user = await User.findById(id);
   if (!user) {
@@ -74,7 +73,7 @@ const getUserById = async (id) => {
   return user;
 };
 
-// Get all users for admin user management (excludes passwords)
+// Get all users
 const getAllUsers = async () => {
   const users = await User.find().select('-password');
   return users.map(user => ({
@@ -86,7 +85,7 @@ const getAllUsers = async () => {
   }));
 };
 
-// Delete user by ID - admin only
+// Delete user
 const deleteUser = async (id) => {
   const user = await User.findById(id);
   if (!user) {

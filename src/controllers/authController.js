@@ -1,7 +1,7 @@
 import { registerUser, loginUser, getUserById, getAllUsers, deleteUser } from '../services/authService.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 
-// Register new user - only admins can create users, sends welcome email if admin
+// Register user
 const register = asyncHandler(async (req, res) => {
   const { name, email, password, role } = req.body;
   const sendEmail = req.user.role === 'admin';
@@ -12,7 +12,7 @@ const register = asyncHandler(async (req, res) => {
   });
 });
 
-// Authenticate user and return JWT token
+// Login user
 const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
   const result = await loginUser(email, password);
@@ -22,7 +22,7 @@ const login = asyncHandler(async (req, res) => {
   });
 });
 
-// Get current authenticated user details
+// Get current user
 const getMe = asyncHandler(async (req, res) => {
   const user = await getUserById(req.user.id);
   res.status(200).json({
@@ -37,7 +37,7 @@ const getMe = asyncHandler(async (req, res) => {
   });
 });
 
-// Get all users - admin only for user management
+// Get all users
 const getUsers = asyncHandler(async (req, res) => {
   const users = await getAllUsers();
   res.status(200).json({
@@ -47,7 +47,7 @@ const getUsers = asyncHandler(async (req, res) => {
   });
 });
 
-// Delete user by ID - admin only
+// Delete user
 const deleteUserById = asyncHandler(async (req, res) => {
   const result = await deleteUser(req.params.id);
   res.status(200).json({

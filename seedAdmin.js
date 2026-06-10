@@ -18,7 +18,7 @@ const seedAdmin = async () => {
     }
 
     const admin = await User.create({
-      name: 'System Administrator',
+      name: 'Admin User',
       email: adminEmail,
       password: adminPassword,
       role: 'admin',

@@ -7,7 +7,7 @@ import { validateSchema, registerSchema, loginSchema } from '../middleware/valid
 router.post('/register', protect, authorize('admin'), validateSchema(registerSchema), register);
 router.post('/login', validateSchema(loginSchema), login);
 router.get('/me', protect, getMe);
-router.get('/users', protect, authorize('admin'), getUsers);
+router.get('/users', protect, authorize('admin','member'), getUsers);
 router.delete('/users/:id', protect, authorize('admin'), deleteUserById);
 
 export default router;

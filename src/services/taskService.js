@@ -8,7 +8,6 @@ const createTask = async (taskData, io) => {
     throw new Error('Project not found');
   }
 
-  // Clean up empty arrays for ObjectId fields
   const cleanedTaskData = {
     ...taskData,
     assignedTo: taskData.assignedTo && Array.isArray(taskData.assignedTo) && taskData.assignedTo.length > 0 ? taskData.assignedTo : [],
@@ -76,7 +75,6 @@ const updateTask = async (id, updateData, userId, userRole, io) => {
     throw new Error('Not authorized to update this task');
   }
 
-  // Clean up empty arrays for ObjectId fields
   const cleanedUpdateData = {
     ...updateData,
     assignedTo: updateData.assignedTo && Array.isArray(updateData.assignedTo) && updateData.assignedTo.length > 0 ? updateData.assignedTo : [],

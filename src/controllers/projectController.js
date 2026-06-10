@@ -1,7 +1,7 @@
 import * as projectService from '../services/projectService.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 
-// Create new project - admin only, sets current user as owner
+// Create project
 const createProject = asyncHandler(async (req, res) => {
   const { name, description, members } = req.body;
   const project = await projectService.createProject(name, description, req.user.id, members);
@@ -11,7 +11,7 @@ const createProject = asyncHandler(async (req, res) => {
   });
 });
 
-// Get all projects - filtered by user role (admin sees all, members see assigned)
+// Get all projects
 const getProjects = asyncHandler(async (req, res) => {
   const projects = await projectService.getProjects(req.user.id, req.user.role);
   res.status(200).json({
@@ -21,7 +21,7 @@ const getProjects = asyncHandler(async (req, res) => {
   });
 });
 
-// Get single project by ID with authorization check
+// Get project by ID
 const getProjectById = asyncHandler(async (req, res) => {
   const project = await projectService.getProjectById(req.params.id, req.user.id, req.user.role);
   res.status(200).json({
@@ -30,7 +30,7 @@ const getProjectById = asyncHandler(async (req, res) => {
   });
 });
 
-// Update project details with authorization check
+// Update project
 const updateProject = asyncHandler(async (req, res) => {
   const project = await projectService.updateProject(req.params.id, req.body, req.user.id, req.user.role);
   res.status(200).json({
@@ -39,7 +39,7 @@ const updateProject = asyncHandler(async (req, res) => {
   });
 });
 
-// Delete project with authorization check
+// Delete project
 const deleteProject = asyncHandler(async (req, res) => {
   const result = await projectService.deleteProject(req.params.id, req.user.id, req.user.role);
   res.status(200).json({

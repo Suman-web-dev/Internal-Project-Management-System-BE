@@ -12,7 +12,7 @@ const createSocketServer = async (httpServer) => {
   });
 
  const pubClient = createClient({
-  url: process.env.REDIS_URL,   // ✅ use full URL with default user
+  url: process.env.REDIS_URL,
 });
 const subClient = pubClient.duplicate();
 

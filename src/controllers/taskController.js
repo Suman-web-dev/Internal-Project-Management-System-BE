@@ -1,14 +1,13 @@
 import * as taskService from '../services/taskService.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 
-// Create new task - handles both standalone and nested project routes
+// Create task
 const createTask = asyncHandler(async (req, res) => {
   const taskData = {
     ...req.body,
     createdBy: req.user.id,
   };
   
-  // If projectId is in URL params (nested route), use it instead of body
   if (req.params.projectId) {
     taskData.project = req.params.projectId;
   }
@@ -20,7 +19,7 @@ const createTask = asyncHandler(async (req, res) => {
   });
 });
 
-// Get all tasks for a specific project with authorization check
+// Get tasks for project
 const getTasks = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
   const tasks = await taskService.getTasks(projectId, req.user.id, req.user.role);
@@ -31,7 +30,7 @@ const getTasks = asyncHandler(async (req, res) => {
   });
 });
 
-// Get single task by ID with authorization check
+// Get task by ID
 const getTaskById = asyncHandler(async (req, res) => {
   const task = await taskService.getTaskById(req.params.id, req.user.id, req.user.role);
   res.status(200).json({
@@ -40,7 +39,7 @@ const getTaskById = asyncHandler(async (req, res) => {
   });
 });
 
-// Update task details with authorization check and real-time notification
+// Update task
 const updateTask = asyncHandler(async (req, res) => {
   const task = await taskService.updateTask(req.params.id, req.body, req.user.id, req.user.role, req.io);
   res.status(200).json({
@@ -49,7 +48,7 @@ const updateTask = asyncHandler(async (req, res) => {
   });
 });
 
-// Delete task with authorization check and real-time notification
+// Delete task
 const deleteTask = asyncHandler(async (req, res) => {
   const result = await taskService.deleteTask(req.params.id, req.user.id, req.user.role, req.io);
   res.status(200).json({
@@ -58,7 +57,7 @@ const deleteTask = asyncHandler(async (req, res) => {
   });
 });
 
-// Move task to different status column with real-time notification
+// Move task
 const moveTask = asyncHandler(async (req, res) => {
   const { status } = req.body;
   const { taskId } = req.params;
